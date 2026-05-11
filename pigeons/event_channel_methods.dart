@@ -1,0 +1,25 @@
+import 'package:pigeon/pigeon.dart';
+
+@ConfigurePigeon(
+  PigeonOptions(
+    dartPackageName: 'share_media',
+    dartOut: 'lib/src/event_channel_methods.dart',
+    kotlinOut:
+        'android/src/main/kotlin/com/upsider/share_media/EventChannelMethods.g.kt',
+    kotlinOptions: KotlinOptions(package: 'com.upsider.share_media'),
+    swiftOut: 'ios/Classes/EventChannelMethods.g.swift',
+  ),
+)
+@EventChannelApi()
+abstract interface class EventChannelMethods {
+  SharedMedia onMediaReceived();
+}
+
+class SharedMedia {
+  final String path;
+  final SharedMediaType type;
+
+  SharedMedia({required this.path, required this.type});
+}
+
+enum SharedMediaType { image, pdf }
