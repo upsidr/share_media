@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'share_media'
-  s.version          = '0.0.1'
+  s.version          = '1.0.0'
   s.summary          = 'Flutter plugin for receiving shared media from other apps.'
   s.description      = <<-DESC
 Flutter plugin for receiving shared media (images/PDFs) via share extensions and intents.

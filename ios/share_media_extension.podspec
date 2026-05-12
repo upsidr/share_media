@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'share_media_extension'
-  s.version          = '0.0.1'
+  s.version          = '1.0.0'
   s.summary          = 'Share media extension support without Flutter dependency.'
   s.description      = <<-DESC
 Share media extension support for App Extensions (no Flutter dependency).

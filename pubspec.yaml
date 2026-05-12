@@ -1,6 +1,6 @@
 name: share_media
 description: "Flutter plugin for receiving shared media (images/PDFs) from other apps."
-version: 0.0.1
+version: 1.0.0
 
 environment:
   sdk: ^3.9.0
