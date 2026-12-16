@@ -15,6 +15,12 @@ abstract interface class EventChannelMethods {
   SharedMedia onMediaReceived();
 }
 
+@HostApi()
+abstract interface class ShareMediaHostApi {
+  /// Sets the maximum size in bytes of shared media. `null` means no limit.
+  void setMaxBytes(int? maxBytes);
+}
+
 class SharedMedia {
   final String path;
   final SharedMediaType type;
