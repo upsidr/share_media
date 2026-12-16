@@ -9,7 +9,7 @@ Share media extension support for App Extensions (no Flutter dependency).
   s.license          = { :type => 'MIT' }
   s.author           = { 'UPSIDER Inc.' => 'app@up-sider.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/BaseShareViewController.swift', 'Classes/ShareMediaUtils.swift'
+  s.source_files = 'share_media/Sources/share_media/BaseShareViewController.swift', 'share_media/Sources/share_media/ShareMediaUtils.swift'
   s.platform = :ios, '16.0'
   s.swift_version = '5.0'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
