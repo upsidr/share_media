@@ -1,5 +1,8 @@
 import Flutter
 import UIKit
+#if SWIFT_PACKAGE
+import share_media_extension
+#endif
 
 class ShareMediaApiImpl: OnMediaReceivedStreamHandler {
     private var eventSink: PigeonEventSink<SharedMedia>?

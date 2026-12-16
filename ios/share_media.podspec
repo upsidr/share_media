@@ -9,8 +9,7 @@ Flutter plugin for receiving shared media (images/PDFs) via share extensions and
   s.license          = { :type => 'MIT' }
   s.author           = { 'UPSIDER Inc.' => 'app@up-sider.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'share_media/Sources/share_media/**/*.swift'
-  s.exclude_files = 'share_media/Sources/share_media/BaseShareViewController.swift'
+  s.source_files = 'share_media/Sources/share_media/**/*.swift', 'share_media/Sources/share_media_extension/ShareMediaUtils.swift'
   s.dependency 'Flutter'
   s.platform = :ios, '16.0'
 

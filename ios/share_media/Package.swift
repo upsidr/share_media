@@ -10,6 +10,8 @@ let package = Package(
     ],
     products: [
         .library(name: "share-media", targets: ["share_media"]),
+        // Linked into the Share Extension target. It does not depend on Flutter.
+        .library(name: "share-media-extension", targets: ["share_media_extension"]),
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
@@ -18,13 +20,15 @@ let package = Package(
         .target(
             name: "share_media",
             dependencies: [
+                "share_media_extension",
                 .product(name: "FlutterFramework", package: "FlutterFramework"),
             ],
-            // Built into the app extension via the share_media_extension pod.
-            exclude: ["BaseShareViewController.swift"],
             resources: [
                 .process("Resources"),
             ]
+        ),
+        .target(
+            name: "share_media_extension"
         ),
     ]
 )
