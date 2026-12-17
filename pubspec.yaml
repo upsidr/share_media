@@ -1,6 +1,14 @@
 name: share_media
 description: "Flutter plugin for receiving shared media (images/PDFs) from other apps."
 version: 1.0.0
+homepage: https://github.com/upsidr/share_media
+repository: https://github.com/upsidr/share_media
+issue_tracker: https://github.com/upsidr/share_media/issues
+topics:
+  - share
+  - share-extension
+  - intent
+  - media
 
 environment:
   sdk: ^3.9.0
@@ -9,6 +17,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  meta: ^1.19.0
 
 dev_dependencies:
   flutter_test:
