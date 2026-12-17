@@ -7,7 +7,7 @@ import 'package:pigeon/pigeon.dart';
     kotlinOut:
         'android/src/main/kotlin/com/upsider/share_media/EventChannelMethods.g.kt',
     kotlinOptions: KotlinOptions(package: 'com.upsider.share_media'),
-    swiftOut: 'ios/Classes/EventChannelMethods.g.swift',
+    swiftOut: 'ios/share_media/Sources/share_media/EventChannelMethods.g.swift',
   ),
 )
 @EventChannelApi()

@@ -3,7 +3,7 @@ import Foundation
 let kCacheFilePrefix = "com.upsider.share_media."
 let kCacheFileSuffix = ".cache"
 
-func cacheFileName(for token: String) -> String {
+public func cacheFileName(for token: String) -> String {
     "\(kCacheFilePrefix)\(token)\(kCacheFileSuffix)"
 }
 
