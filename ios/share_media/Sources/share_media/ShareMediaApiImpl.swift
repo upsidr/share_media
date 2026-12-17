@@ -4,9 +4,14 @@ import UIKit
 import share_media_extension
 #endif
 
-class ShareMediaApiImpl: OnMediaReceivedStreamHandler {
+class ShareMediaApiImpl: OnMediaReceivedStreamHandler, ShareMediaHostApi {
     private var eventSink: PigeonEventSink<SharedMedia>?
     private var pendingURL: URL?
+    private var maxBytes: Int64?
+
+    func setMaxBytes(maxBytes: Int64?) throws {
+        self.maxBytes = maxBytes
+    }
 
     override func onListen(withArguments arguments: Any?, sink: PigeonEventSink<SharedMedia>) {
         eventSink = sink
@@ -58,6 +63,13 @@ class ShareMediaApiImpl: OnMediaReceivedStreamHandler {
         let fileURL = appGroupURL.appendingPathComponent(fileName)
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
             sink.error(code: "invalidToken", message: "No file found for token", details: nil)
+            return
+        }
+        if let maxBytes,
+           let size = (try? FileManager.default.attributesOfItem(atPath: fileURL.path))?[.size] as? NSNumber,
+           size.int64Value > maxBytes {
+            try? FileManager.default.removeItem(at: fileURL)
+            sink.error(code: "fileTooLarge", message: "Shared media exceeds the size limit.", details: nil)
             return
         }
 

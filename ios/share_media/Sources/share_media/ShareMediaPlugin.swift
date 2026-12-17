@@ -14,6 +14,7 @@ public class ShareMediaPlugin: NSObject, FlutterPlugin {
 
     public static func register(with registrar: FlutterPluginRegistrar) {
         OnMediaReceivedStreamHandler.register(with: registrar.messenger(), streamHandler: instance.apiHandler)
+        ShareMediaHostApiSetup.setUp(binaryMessenger: registrar.messenger(), api: instance.apiHandler)
         registrar.addApplicationDelegate(instance)
     }
 

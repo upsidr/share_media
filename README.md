@@ -52,6 +52,30 @@ class _MyAppState extends State<MyApp> {
 
 The received file is written to the host app's temporary directory and will be cleaned up by the OS. Copy it elsewhere if you need to persist it.
 
+### Limiting the file size
+
+Pass `maxBytes` to reject shared media larger than the limit. The size is checked on the platform side before the file reaches Dart, and `onMediaReceived` emits a `SharedMediaTooLargeException` instead.
+
+```dart
+final shareMedia = ShareMedia(maxBytes: 10 * 1024 * 1024);
+
+shareMedia.onMediaReceived.listen(
+  (media) {
+    // Handle media.
+  },
+  onError: (Object error) {
+    if (error is SharedMediaTooLargeException) {
+      // Tell the user that the file is too large.
+    }
+  },
+);
+```
+
+- On Android, the declared size is checked before copying, and the copy stops as soon as the limit is exceeded, so an oversized or endless stream is never fully written.
+- On iOS, the size of the file handed over by the Share Extension is checked before it is moved to the temporary directory.
+
+The limit is held by the platform side. If you create several `ShareMedia` instances, the limit of the one whose `onMediaReceived` was accessed last applies.
+
 ## iOS Setup
 
 Shared media on iOS is delivered through a Share Extension that hands the file off to the host app via an App Group and a custom URL scheme.
@@ -149,6 +173,7 @@ Use `singleTask` or `singleTop` so the existing activity receives the share via 
 
 | Type | Description |
 | --- | --- |
-| `ShareMedia` | Entry point. Exposes `onMediaReceived` as a broadcast `Stream<SharedMedia>`. |
+| `ShareMedia` | Entry point. Exposes `onMediaReceived` as a broadcast `Stream<SharedMedia>`. Pass `maxBytes` to limit the file size. |
 | `SharedMedia` | `path`: absolute path to the shared file in the host app's cache. `type`: `SharedMediaType`. |
 | `SharedMediaType` | `image` or `pdf`. |
+| `SharedMediaTooLargeException` | Emitted through `onMediaReceived` when shared media is larger than `maxBytes`. |

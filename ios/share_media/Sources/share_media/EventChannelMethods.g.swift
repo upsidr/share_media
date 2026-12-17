@@ -29,6 +29,32 @@ final class PigeonError: Error {
   }
 }
 
+private func wrapResult(_ result: Any?) -> [Any?] {
+  return [result]
+}
+
+private func wrapError(_ error: Any) -> [Any?] {
+  if let pigeonError = error as? PigeonError {
+    return [
+      pigeonError.code,
+      pigeonError.message,
+      pigeonError.details,
+    ]
+  }
+  if let flutterError = error as? FlutterError {
+    return [
+      flutterError.code,
+      flutterError.message,
+      flutterError.details,
+    ]
+  }
+  return [
+    "\(error)",
+    "\(Swift.type(of: error))",
+    "Stacktrace: \(Thread.callStackSymbols)",
+  ]
+}
+
 enum EventChannelMethodsPigeonInternal {
   static func isNullish(_ value: Any?) -> Bool {
     guard let innerValue = value else {
@@ -338,3 +364,33 @@ class OnMediaReceivedStreamHandler: PigeonEventChannelWrapper<SharedMedia> {
   }
 }
       
+/// Generated protocol from Pigeon that represents a handler of messages from Flutter.
+protocol ShareMediaHostApi {
+  /// Sets the maximum size in bytes of shared media. `null` means no limit.
+  func setMaxBytes(maxBytes: Int64?) throws
+}
+
+/// Generated setup class from Pigeon to handle messages through the `binaryMessenger`.
+class ShareMediaHostApiSetup {
+  static var codec: FlutterStandardMessageCodec { EventChannelMethodsPigeonCodec.shared }
+  /// Sets up an instance of `ShareMediaHostApi` to handle messages through the `binaryMessenger`.
+  static func setUp(binaryMessenger: FlutterBinaryMessenger, api: ShareMediaHostApi?, messageChannelSuffix: String = "") {
+    let channelSuffix = messageChannelSuffix.count > 0 ? ".\(messageChannelSuffix)" : ""
+    /// Sets the maximum size in bytes of shared media. `null` means no limit.
+    let setMaxBytesChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.share_media.ShareMediaHostApi.setMaxBytes\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      setMaxBytesChannel.setMessageHandler { message, reply in
+        let args = message as! [Any?]
+        let maxBytesArg: Int64? = nilOrValue(args[0])
+        do {
+          try api.setMaxBytes(maxBytes: maxBytesArg)
+          reply(wrapResult(nil))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      setMaxBytesChannel.setMessageHandler(nil)
+    }
+  }
+}

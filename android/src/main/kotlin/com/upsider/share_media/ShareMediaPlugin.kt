@@ -12,9 +12,11 @@ class ShareMediaPlugin : FlutterPlugin, ActivityAware {
         val apiHandler = ShareMediaApiImpl()
         this.apiHandler = apiHandler
         OnMediaReceivedStreamHandler.register(flutterPluginBinding.binaryMessenger, apiHandler)
+        ShareMediaHostApi.setUp(flutterPluginBinding.binaryMessenger, apiHandler)
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
+        ShareMediaHostApi.setUp(binding.binaryMessenger, null)
         apiHandler?.dispose()
         apiHandler = null
     }
