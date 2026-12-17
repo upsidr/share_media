@@ -4,6 +4,11 @@ version: 1.0.0
 homepage: https://github.com/upsidr/share_media
 repository: https://github.com/upsidr/share_media
 issue_tracker: https://github.com/upsidr/share_media/issues
+topics:
+  - share
+  - share-extension
+  - intent
+  - media
 
 environment:
   sdk: ^3.9.0
